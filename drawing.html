@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nature Scene</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #87ceeb;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Sun */
+    .sun {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, yellow 60%, orange 100%);
+      border-radius: 50%;
+      position: absolute;
+      top: 40px;
+      left: 80px;
+      animation: rotateSun 20s linear infinite;
+      box-shadow: 0 0 40px orange;
+      z-index: 1;
+    }
+
+    @keyframes rotateSun {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud1 { top: 60px; left: 200px; width: 60px; height: 60px; }
+    .cloud2 { top: 90px; left: 450px; width: 60px; height: 60px; }
+    .cloud3 { top: 40px; left: 700px; width: 60px; height: 60px; }
+    .cloud4 { top: 100px; left: 900px; width: 60px; height: 60px; }
+
+    .cloud::before {
+      width: 50px;
+      height: 50px;
+      left: -30px;
+      top: 10px;
+    }
+
+    .cloud::after {
+      width: 50px;
+      height: 50px;
+      left: 30px;
+      top: 10px;
+    }
+
+    /* Mountains */
+    .mountain {
+      position: absolute;
+      bottom: 200px;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 200px solid #556b2f;
+      z-index: 1;
+    }
+
+    .mountain1 { left: 200px; }
+    .mountain2 { left: 450px; bottom: 230px; }
+    .mountain3 { left: 700px; }
+
+    /* Birds */
+    .bird {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      border-radius: 50%;
+      border-top: 2px solid black;
+      transform: rotate(-20deg);
+      animation: fly 15s linear infinite;
+      z-index: 4;
+    }
+
+    .bird:nth-child(7) { top: 100px; animation-delay: 0s; }
+    .bird:nth-child(8) { top: 130px; animation-delay: 2s; }
+    .bird:nth-child(9) { top: 160px; animation-delay: 4s; }
+    .bird:nth-child(10) { top: 120px; animation-delay: 6s; }
+    .bird:nth-child(11) { top: 150px; animation-delay: 8s; }
+    .bird:nth-child(12) { top: 180px; animation-delay: 10s; }
+
+    @keyframes fly {
+      0% { left: -60px; }
+      100% { left: 100vw; }
+    }
+
+    /* River */
+    .river {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to top, #1e90ff 90%, #63b3ed 95%);
+      border-top-left-radius: 100px;
+      border-top-right-radius: 100px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .river::after {
+      content: "";
+      position: absolute;
+      width: 300%;
+      height: 100%;
+      top: 0;
+      left: -100%;
+      background: repeating-radial-gradient(circle at 20px 20px, #87cefa, #1e90ff 20px);
+      opacity: 0.3;
+      animation: riverFlow 8s linear infinite;
+    }
+
+    @keyframes riverFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* River creatures */
+    .fish {
+      width: 20px;
+      height: 10px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .fish::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 2px;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid orange;
+    }
+
+    .fish1 { bottom: 60px; left: 150px; }
+    .fish2 { bottom: 80px; left: 300px; }
+
+    .frog {
+      width: 20px;
+      height: 20px;
+      background: green;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .frog1 { bottom: 30px; left: 400px; }
+
+    .lotus {
+      width: 30px;
+      height: 30px;
+      background: pink;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .lotus1 { bottom: 60px; left: 500px; }
+
+    /* House */
+    .house {
+      position: absolute;
+      bottom: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 100px;
+      background: #deb887;
+      border: 2px solid #333;
+      z-index: 4;
+    }
+
+    .roof {
+      width: 0;
+      height: 0;
+      border-left: 65px solid transparent;
+      border-right: 65px solid transparent;
+      border-bottom: 50px solid #8b0000;
+      position: absolute;
+      top: -50px;
+      left: -5px;
+    }
+
+    .door {
+      width: 30px;
+      height: 50px;
+      background: #654321;
+      position: absolute;
+      bottom: 0;
+      left: 45px;
+    }
+
+    .window {
+      width: 20px;
+      height: 20px;
+      background: lightblue;
+      position: absolute;
+      top: 20px;
+    }
+
+    .window1 { left: 10px; }
+    .window2 { right: 10px; }
+
+    /* Tree (fixed) */
+    .tree {
+      position: absolute;
+      bottom: 200px;
+      left: calc(50% - 130px);
+      z-index: 4;
+      width: 60px;
+      height: 110px;
+    }
+
+    .leaves {
+      width: 60px;
+      height: 60px;
+      background: green;
+      border-radius: 50%;
+      position: relative;
+      top: 0;
+    }
+
+    .trunk {
+      width: 20px;
+      height: 50px;
+      background: #8b4513;
+      margin: 0 auto;
+      position: relative;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!-- Sun -->
+    <div class="sun"></div>
+
+    <!-- Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <!-- Mountains -->
+    <div class="mountain mountain1"></div>
+    <div class="mountain mountain2"></div>
+    <div class="mountain mountain3"></div>
+
+    <!-- Birds -->
+    <div class="bird"></div>
+    <div class="bird"></div>
+    <div class="bird"></div>
+    <div class="bird"></div>
+    <div class="bird"></div>
+    <div class="bird"></div>
+
+    <!-- River and creatures -->
+    <div class="river">
+      <div class="fish fish1"></div>
+      <div class="fish fish2"></div>
+      <div class="frog frog1"></div>
+      <div class="lotus lotus1"></div>
+    </div>
+
+    <!-- House -->
+    <div class="house">
+      <div class="roof"></div>
+      <div class="door"></div>
+      <div class="window window1"></div>
+      <div class="window window2"></div>
+    </div>
+
+    <!-- Tree -->
+    <div class="tree">
+      <div class="leaves"></div>
+      <div class="trunk"></div>
+    </div>
+  </div>
+</body>
+</html>
+
+</body>
+</html>
